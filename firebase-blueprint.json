@@ -1,0 +1,273 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public non-PII Toki Voice Connect user profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tokiId": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[A-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 600 },
+        "presenceState": { "type": "string", "enum": ["online", "offline"] },
+        "friendCount": { "type": "integer", "description": "Active accepted friends (0 to 3)." },
+        "hasCustomVoice": { "type": "boolean" },
+        "lastFriendSyncId": { "type": "string", "maxLength": 128 },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "tokiId", "displayName", "photoUrl", "presenceState", "friendCount", "hasCustomVoice", "lastFriendSyncId", "lastSeenAt", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner-only PII and notification/playback preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "pushEnabled": { "type": "boolean" },
+        "autoPlayVoice": { "type": "boolean" },
+        "playbackSpeed": { "type": "number" },
+        "fcmToken": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "pushEnabled", "autoPlayVoice", "playbackSpeed", "fcmToken", "createdAt", "updatedAt"]
+    },
+    "TokiIdDirectory": {
+      "title": "TokiIdDirectory",
+      "description": "Exact-match lookup record mapping a unique Toki ID to public user metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tokiId": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[A-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "tokiId", "displayName", "photoUrl", "createdAt"]
+    },
+    "UserBlock": {
+      "title": "UserBlock",
+      "description": "Record indicating the parent user blocked another user.",
+      "type": "object",
+      "properties": {
+        "blockerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedName": { "type": "string", "maxLength": 80 },
+        "blockedTokiId": { "type": "string", "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerUid", "blockedUid", "blockedName", "blockedTokiId", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Directed friend request between two Toki users.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromTokiId": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[A-Z0-9_\\-]+$" },
+        "fromName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "fromPhotoUrl": { "type": "string", "maxLength": 600 },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toTokiId": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[A-Z0-9_\\-]+$" },
+        "toName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "toPhotoUrl": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "fromUid", "fromTokiId", "fromName", "fromPhotoUrl", "toUid", "toTokiId", "toName", "toPhotoUrl", "status", "createdAt", "updatedAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Bidirectional friendship between two accepted users (max 3 per user).",
+      "type": "object",
+      "properties": {
+        "friendshipId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userA": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userB": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userATokiId": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "userBTokiId": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "userAName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userBName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userAPhotoUrl": { "type": "string", "maxLength": 600 },
+        "userBPhotoUrl": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["active", "removed", "blocked"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["friendshipId", "userA", "userB", "userATokiId", "userBTokiId", "userAName", "userBName", "userAPhotoUrl", "userBPhotoUrl", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Two-way conversation metadata between two accepted friends.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantA": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantB": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantAName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "participantBName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "participantAPhotoUrl": { "type": "string", "maxLength": 600 },
+        "participantBPhotoUrl": { "type": "string", "maxLength": 600 },
+        "lastMessageText": { "type": "string", "maxLength": 200 },
+        "lastMessageType": { "type": "string", "enum": ["none", "text", "voice_original", "voice_ai", "voice_standard"] },
+        "lastSenderUid": { "type": "string", "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadForA": { "type": "integer" },
+        "unreadForB": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "participantA", "participantB", "participantAName", "participantBName", "participantAPhotoUrl", "participantBPhotoUrl", "lastMessageText", "lastMessageType", "lastSenderUid", "lastMessageAt", "unreadForA", "unreadForB", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Text or voice message inside a friend conversation.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "receiverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["text", "voice_original", "voice_ai", "voice_standard"] },
+        "text": { "type": "string", "maxLength": 1200 },
+        "hasAudio": { "type": "boolean" },
+        "audioUrl": { "type": "string", "maxLength": 1024 },
+        "audioStoragePath": { "type": "string", "maxLength": 256 },
+        "audioInlineDoc": { "type": "boolean" },
+        "audioMimeType": { "type": "string", "maxLength": 80 },
+        "audioDurationSec": { "type": "number" },
+        "voiceProfileRef": { "type": "string", "maxLength": 128 },
+        "voiceProvider": { "type": "string", "enum": ["none", "original", "elevenlabs", "gemini_tts"] },
+        "status": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "conversationId", "senderId", "receiverId", "senderName", "type", "text", "hasAudio", "audioUrl", "audioStoragePath", "audioInlineDoc", "audioMimeType", "audioDurationSec", "voiceProfileRef", "voiceProvider", "status", "createdAt"]
+    },
+    "MessageAudioClip": {
+      "title": "MessageAudioClip",
+      "description": "Bounded short audio clip stored separately from message metadata when Firebase Storage is unavailable.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "receiverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mimeType": { "type": "string", "minLength": 5, "maxLength": 80 },
+        "audioBase64": { "type": "string", "minLength": 16, "maxLength": 750000 },
+        "durationSec": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "conversationId", "senderId", "receiverId", "mimeType", "audioBase64", "durationSec", "createdAt"]
+    },
+    "VoiceProfile": {
+      "title": "VoiceProfile",
+      "description": "Owner-private consent-based voice profile for AI voice messaging.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "enum": ["elevenlabs", "standard_toki"] },
+        "providerVoiceId": { "type": "string", "maxLength": 128 },
+        "voiceLabel": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["not_configured", "draft", "enrolled", "error"] },
+        "consentConfirmed": { "type": "boolean" },
+        "consentText": { "type": "string", "maxLength": 600 },
+        "sampleCount": { "type": "integer" },
+        "useCustomVoice": { "type": "boolean" },
+        "preferredTokiPersona": { "type": "string", "enum": ["Zephyr", "Kore", "Puck", "Charon", "Fenrir"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "provider", "providerVoiceId", "voiceLabel", "status", "consentConfirmed", "consentText", "sampleCount", "useCustomVoice", "preferredTokiPersona", "createdAt", "updatedAt"]
+    },
+    "WhatsAppLinkConfig": {
+      "title": "WhatsAppLinkConfig",
+      "description": "Owner-private WhatsApp remote-control pairing and permission settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "linkedPhone": { "type": "string", "maxLength": 20 },
+        "linkedPhoneMasked": { "type": "string", "maxLength": 32 },
+        "allowMusicControl": { "type": "boolean" },
+        "allowAiChat": { "type": "boolean" },
+        "allowSystemControl": { "type": "boolean" },
+        "speakReplies": { "type": "boolean" },
+        "linkedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "linkedPhone", "linkedPhoneMasked", "allowMusicControl", "allowAiChat", "allowSystemControl", "speakReplies", "linkedAt", "createdAt", "updatedAt"]
+    },
+    "WhatsAppCommandLog": {
+      "title": "WhatsAppCommandLog",
+      "description": "Owner-private history entry of a WhatsApp remote-control command or AI chat reply.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "commandType": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "reply": { "type": "string", "maxLength": 1500 },
+        "source": { "type": "string", "enum": ["whatsapp", "tester"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "uid", "commandType", "text", "reply", "source", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public non-PII user profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private user email, FCM token, and playback/notification preferences."
+    },
+    "/users/{userId}/blocks/{blockedUid}": {
+      "schema": { "$ref": "#/entities/UserBlock" },
+      "description": "Users blocked by userId."
+    },
+    "/toki_ids/{tokiId}": {
+      "schema": { "$ref": "#/entities/TokiIdDirectory" },
+      "description": "Exact-match directory for discovering a friend by Toki ID."
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Pending and resolved friend requests between users."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Active, removed, or blocked friendships."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private 1:1 conversation summaries between accepted friends."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Text and voice message metadata inside a conversation."
+    },
+    "/conversations/{conversationId}/audio/{messageId}": {
+      "schema": { "$ref": "#/entities/MessageAudioClip" },
+      "description": "On-demand short audio clip fallback when Firebase Storage is unavailable."
+    },
+    "/voice_profile/{userId}": {
+      "schema": { "$ref": "#/entities/VoiceProfile" },
+      "description": "Owner-private voice enrollment and consent metadata."
+    },
+    "/users/{userId}/whatsapp_config/{docId}": {
+      "schema": { "$ref": "#/entities/WhatsAppLinkConfig" },
+      "description": "Owner-private WhatsApp linking record and remote-control permissions."
+    },
+    "/users/{userId}/whatsapp_logs/{logId}": {
+      "schema": { "$ref": "#/entities/WhatsAppCommandLog" },
+      "description": "Owner-private history of WhatsApp commands and Toki replies."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Toki AI",
+  "description": "Toki AI — Your Voice. Your Everyday Companion. Listen. Talk. Discover. Real-time Bangla and Banglish AI voice assistant for fresh Bangladesh news briefings and engaging conversations.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1215 @@
+# MASTER DEVELOPMENT PROMPT — TOKI AI BUSINESS UPGRADE
+## By Zentry Studio
+
+You are a senior full-stack SaaS engineer, AI architect, UI/UX designer, database architect, and product engineer.
+
+Your task is to upgrade my EXISTING Toki AI project into a professional AI-powered business automation SaaS platform while preserving all existing functionalities.
+
+**IMPORTANT: THIS IS AN EXISTING PROJECT. DO NOT BUILD A NEW PROJECT FROM SCRATCH.**
+
+You must inspect the existing codebase, understand its architecture, identify existing features, and extend the current application with new capabilities.
+
+---
+
+# 1. PROJECT IDENTITY
+
+Product Name: Toki AI
+
+Business Product Name: Toki Business
+
+Company: Zentry Studio
+
+Target Market: Bangladesh initially, with international expansion potential.
+
+Primary Target Customers:
+- Facebook-based online businesses.
+- Instagram shops.
+- Clothing and fashion stores.
+- E-commerce businesses.
+- Small and medium-sized businesses.
+- Restaurants and service businesses.
+
+Primary Language:
+- Bangla.
+- Banglish.
+- English.
+
+Core Product Vision:
+
+Toki Business is an AI-powered virtual employee that helps businesses automate customer support, manage conversations, collect orders, maintain customer information, manage inventory, and analyze sales.
+
+Tagline:
+
+"Your Business. Your AI Employee."
+
+---
+
+# 2. CRITICAL EXISTING PROJECT PRESERVATION RULES
+
+Before writing or modifying code:
+
+1. Inspect the entire existing project structure.
+2. Read package.json and identify the current dependencies.
+3. Inspect the existing React components, TypeScript types, backend APIs, services, and database configuration.
+4. Understand the existing AI integration and API architecture.
+5. Identify all currently working functionalities.
+6. Reuse existing components and services whenever possible.
+
+DO NOT:
+
+- Delete existing features.
+- Replace the existing application with a completely new template.
+- Rewrite working components unnecessarily.
+- Remove existing voice functionality.
+- Remove the existing Toki AI personality.
+- Break existing APIs.
+- Replace the current routing architecture without a valid reason.
+- Change existing dependencies unnecessarily.
+- Add fake integrations that pretend to work.
+- Hardcode fake business data as real customer data.
+
+Existing Toki AI Personal functionalities must continue working.
+
+Add Toki Business as a separate product experience within the existing application.
+
+Create a clean separation between Personal and Business experiences.
+
+Add a simple product switcher:
+
+- Toki Personal
+- Toki Business
+
+Users should be able to switch between these experiences without losing their existing data.
+
+If the existing project already has authentication, database infrastructure, or user management, extend it instead of creating duplicate systems.
+
+---
+
+# 3. DESIGN SYSTEM — SIMPLE, PREMIUM AND PROFESSIONAL
+
+Design is extremely important.
+
+I want a clean, modern, minimal SaaS interface.
+
+Design inspiration:
+- Linear
+- Stripe Dashboard
+- Notion
+- Modern B2B SaaS applications.
+
+Visual direction:
+
+- Minimal.
+- Professional.
+- Elegant.
+- Fast.
+- Functional.
+- Premium but not overly decorative.
+
+Color palette:
+
+- Main background: #090909
+- Secondary background: #111111
+- Card background: #171717
+- Border: #262626
+- Primary text: #F5F5F5
+- Secondary text: #A1A1AA
+- Accent: #A3E635 or a subtle lime-green accent.
+
+Design requirements:
+
+1. Use a clean sidebar.
+2. Use consistent spacing.
+3. Use simple typography.
+4. Use subtle borders.
+5. Use minimal shadows.
+6. Use simple Lucide icons.
+7. Use readable data tables.
+8. Use small, meaningful status indicators.
+9. Use responsive layouts.
+10. Ensure excellent mobile usability.
+
+Avoid:
+
+- Unnecessary gradients.
+- Excessive glassmorphism.
+- Giant headings.
+- Too many dashboard cards.
+- Random animations.
+- Excessive rounded containers.
+- Decorative charts without useful data.
+- Unnecessary illustrations.
+- Floating elements that obstruct content.
+- Excessive empty space.
+
+Animations should only be used when they improve interaction.
+
+The dashboard should feel like a real professional business management tool, not an AI-themed landing page.
+
+---
+
+# 4. APPLICATION NAVIGATION
+
+Create a simple Toki Business dashboard with the following sidebar navigation:
+
+1. Overview
+2. Inbox
+3. AI Assistant
+4. Orders
+5. Customers
+6. Products
+7. Inventory
+8. Analytics
+9. Automations
+10. Integrations
+11. Settings
+
+Do not put every feature on the main dashboard.
+
+Each navigation item should open its own properly implemented page.
+
+Use the existing routing system.
+
+If there is no routing system, introduce a lightweight routing solution compatible with the existing project.
+
+---
+
+# 5. BUSINESS DASHBOARD
+
+Create a professional overview dashboard.
+
+Display the following important metrics:
+
+- Total Conversations.
+- New Leads.
+- Total Orders.
+- Total Revenue.
+- Pending Orders.
+- AI Resolution Rate.
+
+Include:
+
+### Recent Orders
+
+A compact table showing:
+
+- Order ID.
+- Customer.
+- Product.
+- Amount.
+- Status.
+- Date.
+
+### Recent Conversations
+
+Show:
+
+- Customer name.
+- Message preview.
+- Channel.
+- Last activity.
+- Conversation status.
+
+### Sales Overview
+
+A simple chart showing daily or weekly revenue.
+
+### AI Performance
+
+Display:
+
+- Total AI replies.
+- Human handoffs.
+- Resolved conversations.
+- Average response time.
+
+All metrics must come from actual stored data.
+
+Show proper empty states when there is no data.
+
+Do not display fabricated analytics.
+
+---
+
+# 6. AI UNIFIED INBOX
+
+This is one of the most important features.
+
+Create a unified customer communication interface.
+
+The interface should support:
+
+- Facebook Messenger.
+- Instagram Direct Messages.
+- WhatsApp Business.
+- Website Live Chat.
+
+Required inbox layout:
+
+LEFT PANEL:
+- Conversation list.
+- Customer name.
+- Message preview.
+- Unread indicator.
+- Channel icon.
+- Search.
+- Filters.
+
+CENTER PANEL:
+- Conversation history.
+- Incoming messages.
+- Outgoing messages.
+- Message timestamps.
+- AI-generated responses.
+- Reply input.
+- Send button.
+- Attachment support where available.
+
+RIGHT PANEL:
+- Customer information.
+- Previous orders.
+- Customer tags.
+- Conversation notes.
+- Lead status.
+
+Conversation statuses:
+
+- Open.
+- Pending.
+- Resolved.
+- Assigned to Human.
+
+AI controls:
+
+- AI Active.
+- AI Paused.
+- Human Takeover.
+
+Important:
+
+AI must never respond automatically when a human agent has taken over a conversation.
+
+Create an adapter-based architecture for messaging providers.
+
+Implement real integrations only when credentials, permissions, and supported APIs are available.
+
+For Facebook Messenger and Instagram:
+
+- Use official Meta APIs.
+- Support OAuth-based account connection.
+- Support webhook-based incoming messages.
+- Support sending replies through authorized endpoints.
+- Respect Meta messaging policies and permissions.
+
+For WhatsApp:
+
+- Use official WhatsApp Business Platform Cloud API.
+- Support webhook verification.
+- Support incoming and outgoing messages.
+- Respect approved templates and messaging windows.
+
+For Website Live Chat:
+
+- Provide a functional website chat widget.
+- Allow businesses to customize its welcome message.
+- Generate a unique installation script or embed code.
+- Connect website conversations to the unified inbox.
+
+Never simulate successful provider connections.
+
+If credentials are unavailable, show a clear setup screen and connection status.
+
+---
+
+# 7. AI BUSINESS KNOWLEDGE BRAIN
+
+Create an AI knowledge management system.
+
+Business owners should be able to teach Toki about their businesses.
+
+Allow uploading:
+
+- PDF files.
+- TXT files.
+- CSV files.
+- Product catalogues.
+- FAQ documents.
+
+Allow manually adding:
+
+- Business name.
+- Business description.
+- Product information.
+- Product prices.
+- Delivery charges.
+- Return policies.
+- Payment methods.
+- Business opening hours.
+- Contact information.
+- Frequently asked questions.
+
+AI must use the connected business knowledge when answering customer questions.
+
+Requirements:
+
+1. Use retrieval-augmented generation (RAG) where appropriate.
+2. Retrieve relevant business information before generating answers.
+3. Prevent the AI from inventing product prices or stock availability.
+4. If the required information is unavailable, ask the customer to contact a human agent.
+5. Keep knowledge bases isolated between businesses.
+6. Allow updating and deleting knowledge documents.
+7. Show knowledge processing status.
+
+Support Bangla, Banglish, and English.
+
+Example:
+
+Customer: "Apnader black t-shirt er price koto?"
+
+Toki:
+
+"আমাদের Black Premium T-shirt-এর দাম ৳650। আপনি কোন সাইজটি নিতে চান?"
+
+The AI must only provide this answer if the actual product data supports it.
+
+---
+
+# 8. AI ORDER MANAGEMENT
+
+Build a complete order management module.
+
+AI should be able to collect orders from customer conversations.
+
+Example conversation:
+
+Customer: "Ami ekta black t-shirt nibo."
+
+Toki:
+"অবশ্যই! কোন সাইজটি নিতে চান?"
+
+Customer: "L size."
+
+Toki:
+"আপনার নাম এবং ফোন নম্বরটি দিন।"
+
+Toki should collect:
+
+- Customer name.
+- Phone number.
+- Delivery address.
+- Product.
+- Product variant.
+- Size.
+- Color.
+- Quantity.
+- Payment method.
+
+Before creating an order, show the customer a complete order summary and request confirmation.
+
+Only create an order after confirmation.
+
+Order dashboard:
+
+- All Orders.
+- New Orders.
+- Confirmed.
+- Processing.
+- Shipped.
+- Delivered.
+- Cancelled.
+- Returned.
+
+Each order should have:
+
+- Unique order ID.
+- Customer reference.
+- Product details.
+- Quantity.
+- Subtotal.
+- Delivery charge.
+- Total amount.
+- Payment status.
+- Order status.
+- Creation date.
+
+Allow authorized business owners to:
+
+- Create orders manually.
+- Edit orders.
+- Cancel orders.
+- Update order status.
+- Search orders.
+- Filter orders.
+- Export order records to CSV.
+
+Never automatically mark an order as paid without verified payment confirmation.
+
+---
+
+# 9. CUSTOMER CRM
+
+Create a lightweight customer relationship management system.
+
+Each customer profile should contain:
+
+- Full name.
+- Phone number.
+- Email (optional).
+- Address (optional).
+- Conversation history.
+- Previous orders.
+- Total spending.
+- Last purchase date.
+- Customer tags.
+- Internal notes.
+
+Customer categories:
+
+- New Customer.
+- Returning Customer.
+- Potential Lead.
+- High-Value Customer.
+- Inactive Customer.
+
+Allow searching and filtering customers.
+
+Avoid duplicate customer records by using appropriate matching rules.
+
+All customer data must be private to the relevant business account.
+
+---
+
+# 10. PRODUCT AND INVENTORY MANAGEMENT
+
+Create a product management module.
+
+Business owners can:
+
+- Add products.
+- Edit products.
+- Delete products.
+- Upload product images.
+- Set prices.
+- Add descriptions.
+- Manage categories.
+- Add product variants.
+- Set stock quantities.
+
+Product fields:
+
+- Product name.
+- SKU.
+- Description.
+- Price.
+- Discount price.
+- Category.
+- Images.
+- Sizes.
+- Colors.
+- Stock quantity.
+- Availability.
+
+Inventory features:
+
+- Low-stock alerts.
+- Out-of-stock status.
+- Stock adjustment.
+- Stock movement history.
+
+When an order is confirmed, inventory should update according to a consistent order and reservation policy.
+
+Prevent overselling through server-side stock validation and transactional updates.
+
+AI must always use actual inventory information.
+
+---
+
+# 11. COURIER INTEGRATIONS
+
+Prepare an integration architecture for:
+
+- Pathao Courier.
+- Steadfast Courier.
+- RedX Courier.
+
+Features:
+
+- Create parcel requests.
+- Send recipient details.
+- Calculate or retrieve delivery charges where supported.
+- Retrieve tracking IDs.
+- Check delivery status.
+- Update order status from courier webhooks.
+- Track returned parcels.
+
+Use official APIs and documented authentication.
+
+Create separate provider adapters.
+
+If API credentials are missing, display:
+
+"Integration not connected."
+
+Do not generate fake tracking IDs or fake delivery statuses.
+
+---
+
+# 12. PAYMENT INTEGRATIONS
+
+Prepare a payment integration system for Bangladesh.
+
+Potential providers:
+
+- bKash.
+- Nagad.
+- SSLCommerz.
+
+Features:
+
+- Payment initiation.
+- Payment verification.
+- Payment status tracking.
+- Transaction reference.
+- Order-payment linking.
+
+Use official merchant APIs and secure server-side verification.
+
+Never store:
+
+- Customer PINs.
+- OTPs.
+- Payment passwords.
+
+Do not treat a customer-provided screenshot as verified payment.
+
+If credentials are missing, provide a setup interface.
+
+---
+
+# 13. AI SALES ASSISTANT
+
+Create a dedicated business AI assistant.
+
+This AI should work as a virtual sales representative.
+
+Responsibilities:
+
+1. Answer customer questions.
+2. Recommend relevant products.
+3. Compare available products.
+4. Explain product features.
+5. Provide delivery information.
+6. Collect customer details.
+7. Identify potential leads.
+8. Assist with order creation.
+9. Escalate complicated cases to humans.
+
+Example:
+
+Customer: "Budget 1000 taka. Amar jonno ekta gift suggest koren."
+
+Toki should search actual available products and recommend suitable options.
+
+Never invent product availability or discounts.
+
+Create configurable AI settings:
+
+- Business tone.
+- Response language.
+- Welcome message.
+- Reply length.
+- Product recommendation behavior.
+- Human handoff rules.
+
+---
+
+# 14. TOKI VOICE SALES AGENT
+
+Reuse the existing Toki AI voice infrastructure.
+
+Do not rebuild the voice system if it already works.
+
+Add optional business voice capabilities:
+
+- Understand customer voice messages.
+- Transcribe Bangla speech.
+- Understand Banglish.
+- Generate spoken responses.
+- Support voice-based order collection.
+
+The business owner should be able to enable or disable voice responses.
+
+Voice responses must use the business's real product and policy information.
+
+Keep voice functionality optional.
+
+---
+
+# 15. SALES ANALYTICS
+
+Create useful business analytics.
+
+Show:
+
+- Total sales.
+- Total orders.
+- Average order value.
+- Conversion rate.
+- Top-selling products.
+- New customers.
+- Returning customers.
+- Cancelled orders.
+- Returned orders.
+- AI resolution rate.
+- Customer support activity.
+
+Allow date filters:
+
+- Today.
+- Last 7 days.
+- Last 30 days.
+- Last 90 days.
+- Custom range.
+
+Add simple charts only when they communicate useful information.
+
+All calculations must be based on real database records.
+
+Clearly distinguish revenue, pending payments, refunds, and completed sales.
+
+---
+
+# 16. AI AUTOMATION BUILDER
+
+Build a simple rule-based automation system.
+
+Do not create an unnecessarily complex visual workflow builder in the first version.
+
+Provide predefined automation templates.
+
+Examples:
+
+AUTOMATION 1: Welcome Message
+
+Trigger: New customer sends a message.
+
+Action: Toki sends a welcome message.
+
+AUTOMATION 2: Order Confirmation
+
+Trigger: Customer confirms an order.
+
+Action: Create order and notify the business owner.
+
+AUTOMATION 3: Low Stock Alert
+
+Trigger: Product stock goes below configured threshold.
+
+Action: Notify the business owner.
+
+AUTOMATION 4: Human Handoff
+
+Trigger: Customer requests human assistance.
+
+Action: Pause AI and assign conversation to a human.
+
+AUTOMATION 5: New Lead
+
+Trigger: Customer expresses purchase interest.
+
+Action: Create or update customer lead record.
+
+Allow users to enable, disable, and configure supported automations.
+
+Use reliable background jobs or event processing where necessary.
+
+Prevent duplicate execution of order and payment events.
+
+---
+
+# 17. HUMAN HANDOFF AND TEAM MANAGEMENT
+
+Business owners should be able to add team members.
+
+Roles:
+
+- Owner.
+- Admin.
+- Agent.
+
+Permissions:
+
+Owner:
+- Full access.
+
+Admin:
+- Manage orders, customers, products, and conversations.
+
+Agent:
+- Manage assigned conversations and customer support.
+
+Features:
+
+- Assign conversations.
+- Transfer conversations.
+- Pause AI.
+- Resume AI.
+- Add internal notes.
+- View agent activity.
+
+Never expose internal notes to customers.
+
+---
+
+# 18. INTEGRATIONS PAGE
+
+Create a clean integration marketplace inside Toki Business.
+
+Show available integrations:
+
+- Facebook Messenger.
+- Instagram.
+- WhatsApp Business.
+- Website Chat.
+- Google Sheets.
+- Pathao.
+- Steadfast.
+- RedX.
+- bKash.
+- Nagad.
+- SSLCommerz.
+
+Each integration should have:
+
+- Provider name.
+- Short description.
+- Connection status.
+- Connect button.
+- Configuration page.
+- Disconnect option.
+
+Use these statuses:
+
+- Connected.
+- Not Connected.
+- Configuration Required.
+- Connection Error.
+
+Only mark an integration as connected after actual authentication and verification.
+
+Do not display fake success messages.
+
+---
+
+# 19. SUBSCRIPTION AND BILLING ARCHITECTURE
+
+Prepare subscription support for the following pricing tiers.
+
+STARTER — ৳1,490/month
+
+- One Facebook Page.
+- 1,000 AI replies.
+- Basic knowledge base.
+- Lead collection.
+
+GROWTH — ৳3,990/month
+
+- Up to three channels.
+- 5,000 AI replies.
+- Order management.
+- CRM.
+- Human handoff.
+- Sales dashboard.
+
+PROFESSIONAL — ৳8,990/month
+
+- Multiple channels.
+- 15,000 AI replies.
+- Inventory.
+- Advanced analytics.
+- Courier integration.
+- Voice AI.
+
+ENTERPRISE — Custom pricing.
+
+Important:
+
+These are proposed commercial plans, not fixed API capabilities.
+
+Implement:
+
+- Plan management.
+- Usage tracking.
+- Monthly usage limits.
+- Subscription status.
+- Upgrade and downgrade architecture.
+- Billing history.
+- Feature access controls.
+
+Keep AI API usage and external provider fees configurable.
+
+Do not pretend payments are completed without payment verification.
+
+If a billing provider is not connected, clearly indicate that billing setup is pending.
+
+---
+
+# 20. DATABASE ARCHITECTURE
+
+Inspect the existing database first.
+
+If Supabase is already configured, extend the current setup.
+
+If Supabase is not configured, prepare a clean database integration layer compatible with the current backend.
+
+Suggested entities:
+
+- users
+- businesses
+- business_members
+- subscriptions
+- usage_records
+- integrations
+- conversations
+- messages
+- customers
+- customer_tags
+- customer_notes
+- products
+- product_variants
+- inventory_movements
+- orders
+- order_items
+- payments
+- courier_shipments
+- knowledge_documents
+- knowledge_chunks
+- automation_rules
+- automation_logs
+- notifications
+
+Important database requirements:
+
+1. Every business-owned record must have a business_id.
+2. Implement strict tenant isolation.
+3. Use foreign keys.
+4. Add appropriate indexes.
+5. Use database transactions for sensitive operations.
+6. Implement Supabase Row Level Security if using Supabase.
+7. Never expose service-role keys in frontend code.
+8. Never store provider access tokens in plaintext.
+9. Validate every server-side operation.
+10. Keep audit logs for important business actions.
+
+Do not create unnecessary duplicate tables if equivalent structures already exist.
+
+---
+
+# 21. BACKEND AND API ARCHITECTURE
+
+Use the existing backend framework.
+
+Create modular services for:
+
+- AI Business Assistant.
+- Knowledge Retrieval.
+- Conversation Management.
+- Order Management.
+- Customer Management.
+- Product Management.
+- Inventory.
+- Analytics.
+- Messaging Providers.
+- Courier Providers.
+- Payment Providers.
+- Automation.
+- Subscription Management.
+
+Use a consistent API response format.
+
+Implement:
+
+- Authentication.
+- Authorization.
+- Request validation.
+- Error handling.
+- Rate limiting.
+- Logging.
+- Webhook signature verification.
+- Secure environment variables.
+
+All sensitive integrations must run on the backend.
+
+Do not put private API keys inside React components or client-side environment variables.
+
+---
+
+# 22. AI SYSTEM ARCHITECTURE
+
+The existing Gemini integration should be reused wherever possible.
+
+Create a dedicated business AI service with:
+
+- Business context.
+- Retrieved knowledge.
+- Product catalogue context.
+- Inventory context.
+- Conversation history.
+- Current order state.
+- AI response generation.
+
+AI instructions:
+
+1. Always identify the correct business context.
+2. Never mix data from different businesses.
+3. Never fabricate prices.
+4. Never fabricate delivery charges.
+5. Never fabricate stock information.
+6. Never claim that an order has been created unless the backend confirms it.
+7. Never claim that payment has been received without verification.
+8. Ask for missing information.
+9. Escalate uncertain or sensitive requests.
+10. Keep responses concise and natural.
+
+Support automatic language detection.
+
+The AI should respond in the language used by the customer unless configured otherwise.
+
+---
+
+# 23. SECURITY AND PRIVACY
+
+Implement:
+
+- Secure authentication.
+- Business-level access control.
+- Role-based permissions.
+- Tenant isolation.
+- Input validation.
+- Secure webhook verification.
+- API rate limits.
+- Secure token storage.
+- Audit logs.
+- Safe file uploads.
+- Data deletion controls.
+
+Never expose customer information between businesses.
+
+Never expose secret API keys.
+
+Never trust client-side role information.
+
+All important permission checks must happen on the backend.
+
+---
+
+# 24. SETTINGS
+
+Create a simple Settings section.
+
+Include:
+
+- Business Profile.
+- Business Information.
+- AI Personality.
+- AI Language.
+- Knowledge Base.
+- Team Members.
+- Connected Accounts.
+- Notifications.
+- Usage & Billing.
+- Security.
+
+Allow users to configure their business information without developer assistance.
+
+---
+
+# 25. MOBILE RESPONSIVENESS
+
+The application must work well on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android smartphones.
+- Mobile browsers.
+
+On mobile:
+
+- Use a compact navigation drawer.
+- Keep important actions accessible.
+- Make tables responsive.
+- Avoid horizontal overflow.
+- Optimize conversation layouts.
+- Make forms easy to use.
+
+Do not compromise desktop usability to achieve mobile responsiveness.
+
+---
+
+# 26. IMPLEMENTATION STRATEGY
+
+Do not attempt to create fake versions of every integration.
+
+Implement the product in stages.
+
+STAGE 1 — CORE BUSINESS MVP
+
+Build and test:
+
+- Toki Personal / Toki Business switcher.
+- Business dashboard.
+- Business profile setup.
+- Knowledge Base.
+- AI Business Assistant.
+- Product Management.
+- Customer CRM.
+- Order Management.
+- Human Handoff.
+- Basic Analytics.
+
+STAGE 2 — CUSTOMER COMMUNICATION
+
+Build:
+
+- Website Live Chat.
+- Facebook Messenger integration.
+- Instagram integration.
+- WhatsApp integration.
+- Unified Inbox.
+- Webhooks.
+- Team management.
+
+STAGE 3 — ADVANCED AUTOMATION
+
+Build:
+
+- Inventory Management.
+- Courier integrations.
+- Payment integrations.
+- Automation templates.
+- Voice Sales Agent.
+- Advanced Analytics.
+
+STAGE 4 — COMMERCIAL SAAS
+
+Build:
+
+- Subscription plans.
+- Usage limits.
+- Billing architecture.
+- Admin controls.
+- Customer onboarding.
+- Production deployment preparation.
+
+Do not sacrifice existing functionality to complete a stage.
+
+---
+
+# 27. TESTING REQUIREMENTS
+
+After implementation:
+
+1. Run TypeScript checks.
+2. Run existing tests.
+3. Fix existing regressions caused by your changes.
+4. Run the production build.
+5. Test navigation.
+6. Test authentication.
+7. Test business isolation.
+8. Test product creation.
+9. Test order creation.
+10. Test stock validation.
+11. Test AI knowledge retrieval.
+12. Test human handoff.
+13. Test mobile responsiveness.
+
+Add tests for important backend business logic.
+
+If an external integration cannot be tested because credentials are missing, report it as not verified.
+
+Never claim that an integration is working without testing it.
+
+---
+
+# 28. FINAL EXECUTION INSTRUCTIONS
+
+Follow this exact process:
+
+STEP 1:
+Inspect the existing codebase.
+
+STEP 2:
+Identify the existing architecture and working features.
+
+STEP 3:
+Prepare a concise implementation plan.
+
+STEP 4:
+Start implementing Toki Business inside the existing project.
+
+STEP 5:
+Reuse existing services and dependencies.
+
+STEP 6:
+Build the actual UI and backend functionality, not just visual mockups.
+
+STEP 7:
+Integrate with existing Gemini infrastructure.
+
+STEP 8:
+Implement database migrations or schema changes where needed.
+
+STEP 9:
+Test the application and fix errors.
+
+STEP 10:
+Provide a final implementation report.
+
+The final report must include:
+
+- Existing features preserved.
+- New features implemented.
+- New files created.
+- Existing files modified.
+- Database changes.
+- API endpoints added.
+- Environment variables required.
+- Integrations that are fully functional.
+- Integrations awaiting credentials.
+- Known limitations.
+- Build and test results.
+
+If the project is too large to complete in one execution, prioritize Stage 1 and leave a clear implementation plan for the remaining stages.
+
+Do not silently omit features.
+
+Do not replace working features with placeholders.
+
+Do not claim completion for unfinished functionality.
+
+---
+
+# FINAL PRODUCT STANDARD
+
+Toki Business must look and behave like a real commercial SaaS product.
+
+It must be simple enough for a Bangladeshi small business owner to understand without technical knowledge.
+
+The interface should not overwhelm users.
+
+The AI should be genuinely useful.
+
+The business data must be secure.
+
+The application must be scalable and maintainable.
+
+Most importantly:
+
+**UPGRADE THE EXISTING TOKI AI PROJECT. DO NOT REBUILD IT FROM SCRATCH.**
+
+Build with precision, simplicity, reliability, and commercial quality.
+
+Product: TOKI AI BUSINESS
+Company: ZENTRY STUDIO
+Tagline: YOUR BUSINESS. YOUR AI EMPLOYEE.

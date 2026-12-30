@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Voice Connect audio files are restricted to the two conversation participants.
+    // Path format: voice_connect/{participantA}_{participantB}/{messageId}.{ext}
+    match /voice_connect/{conversationId}/{fileName} {
+      allow read: if request.auth != null
+        && conversationId.matches('^' + request.auth.uid + '_.*$|^.*_' + request.auth.uid + '$');
+
+      allow write: if request.auth != null
+        && conversationId.matches('^' + request.auth.uid + '_.*$|^.*_' + request.auth.uid + '$')
+        && request.resource != null
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('^audio/.*$');
+    }
+  }
+}

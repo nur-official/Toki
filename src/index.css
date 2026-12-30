@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #06070b;
+  --color-surface: #0d111a;
+  --color-surface-elevated: #141a28;
+  --color-accent: #7c8cff;
+  --color-accent-dim: #4285f4;
+  --color-muted: #9aa6be;
+  --font-display: "Bricolage Grotesque", "Hind Siliguri", sans-serif;
+  --font-sans: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #06070b;
+    color: #f3f6fc;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #7c8cff;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes geminiAurora {
+  0% {
+    background-position: 0% 10%, 100% 0%, 50% 100%, 0% 50%;
+  }
+  50% {
+    background-position: 22% 28%, 76% 18%, 38% 82%, 100% 50%;
+  }
+  100% {
+    background-position: 0% 10%, 100% 0%, 50% 100%, 0% 50%;
+  }
+}
+
+@keyframes geminiGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes frostShimmer {
+  0% {
+    background-position: -180% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+@keyframes frostDrift {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.03);
+  }
+}
+
+.toki-canvas {
+  background-color: #06070b;
+  background-image:
+    radial-gradient(900px circle at 16% 10%, rgba(66, 133, 244, 0.2), transparent 56%),
+    radial-gradient(780px circle at 84% 12%, rgba(139, 92, 246, 0.2), transparent 58%),
+    radial-gradient(700px circle at 52% 92%, rgba(217, 101, 112, 0.14), transparent 62%),
+    linear-gradient(155deg, #090c14 0%, #06070b 52%, #080a12 100%);
+  background-size: 135% 135%;
+  animation: geminiAurora 18s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(16, 20, 32, 0.74) 0%, rgba(9, 12, 20, 0.88) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 28px 70px -34px rgba(0, 0, 0, 0.92);
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(147, 197, 253, 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 30px 76px -34px rgba(66, 133, 244, 0.18);
+}
+
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.gemini-text {
+  background: linear-gradient(95deg, #60a5fa 0%, #a78bfa 42%, #e879a8 78%, #38bdf8 100%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: geminiGradientFlow 7.5s ease-in-out infinite;
+}
+
+.gemini-btn {
+  background: linear-gradient(120deg, #4285f4 0%, #8b5cf6 52%, #d96570 100%);
+  background-size: 200% 200%;
+  animation: geminiGradientFlow 6.5s ease-in-out infinite;
+  box-shadow:
+    0 10px 28px -10px rgba(96, 165, 250, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.gemini-surface-pill {
+  background: linear-gradient(120deg, rgba(66, 133, 244, 0.92) 0%, rgba(139, 92, 246, 0.92) 55%, rgba(217, 101, 112, 0.9) 100%);
+  background-size: 200% 200%;
+  animation: geminiGradientFlow 7s ease-in-out infinite;
+}
+
+/* Freezing crystalline frost overlay for the idle chat input bar */
+.chat-frost-layer {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(224, 242, 254, 0.22) 0%,
+      rgba(186, 230, 253, 0.09) 34%,
+      rgba(240, 249, 255, 0.24) 52%,
+      rgba(147, 197, 253, 0.08) 72%,
+      rgba(224, 242, 254, 0.24) 100%
+    ),
+    radial-gradient(220px circle at 12% 20%, rgba(224, 242, 254, 0.32), transparent 65%),
+    radial-gradient(220px circle at 88% 80%, rgba(186, 230, 253, 0.3), transparent 65%);
+  backdrop-filter: blur(5px) saturate(1.18);
+  -webkit-backdrop-filter: blur(5px) saturate(1.18);
+  box-shadow:
+    inset 0 0 22px rgba(186, 230, 253, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 0 26px -6px rgba(125, 211, 252, 0.45);
+}
+
+.chat-frost-sheen {
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(186, 230, 253, 0.2) 54%,
+    transparent 76%
+  );
+  background-size: 240% 100%;
+  animation: frostShimmer 5.2s ease-in-out infinite;
+}
+
+.chat-frost-crystal {
+  animation: frostDrift 4.4s ease-in-out infinite;
+}
+
+.toki-float {
+  animation: subtleFloat 5.5s ease-in-out infinite;
+}
+
+.toki-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.toki-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.toki-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+
+.toki-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 140, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
